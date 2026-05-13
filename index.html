@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Koneti Kirankumar – Blue Planet Inventory Developer, Telecom OSS Consultant, TMF-638/639 API Expert, Java Backend Developer with 4+ years in Telecom SDN/NFV.">
+<meta name="keywords" content="Blue Planet Inventory Developer, Telecom OSS Developer, TMF 638 639 Developer, Java Backend Telecom, Neo4j Telecom Developer, SDN NFV Engineer">
+<title>Koneti Kirankumar | Telecom OSS Consultant & BPI Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   RESET & ROOT
+════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+:root {
+  --navy:     #0B1437;
+  --navy-2:   #132051;
+  --navy-3:   #1a2d6e;
+  --blue:     #1E5ADB;
+  --blue-2:   #3B76F5;
+  --blue-3:   #6B9BFA;
+  --blue-glow:#1E5ADB22;
+  --white:    #FFFFFF;
+  --off:      #F7F8FC;
+  --gray-1:   #EEF0F7;
+  --gray-2:   #D8DCF0;
+  --gray-3:   #8B94B8;
+  --gray-4:   #4A5280;
+  --ink:      #0D1033;
+  --ink-2:    #2D3460;
+  --ink-3:    #5A6490;
+  --green:    #0F9B6A;
+  --green-l:  #E6F7F2;
+  --gold:     #C9933A;
+  --gold-l:   #FDF4E3;
+  --r:        10px;
+  --r-lg:     18px;
+  --shadow-sm: 0 1px 4px rgba(11,20,55,0.08);
+  --shadow:    0 4px 20px rgba(11,20,55,0.10);
+  --shadow-lg: 0 12px 48px rgba(11,20,55,0.16);
+  --shadow-blue: 0 8px 32px rgba(30,90,219,0.25);
+}
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ════════════════════════════════════════
+   SCROLLBAR
+════════════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--gray-1); }
+::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+/* ════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════ */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  transition: all 0.3s ease;
+}
+#navbar.scrolled {
+  background: rgba(11,20,55,0.96);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.08), 0 4px 24px rgba(0,0,0,0.3);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 40px; height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px; text-decoration: none;
+}
+.nav-logo-mark {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--blue); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; letter-spacing: -0.5px;
+  box-shadow: 0 4px 12px rgba(30,90,219,0.4);
+}
+.nav-logo-text {
+  display: flex; flex-direction: column;
+}
+.nav-logo-name { font-size: 14px; font-weight: 700; color: white; letter-spacing: -0.2px; line-height: 1.2; }
+.nav-logo-role { font-size: 10px; color: var(--blue-3); font-weight: 400; letter-spacing: 0.02em; }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a {
+  padding: 7px 14px; border-radius: 7px;
+  font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.65);
+  text-decoration: none; transition: all 0.2s; letter-spacing: 0.01em;
+}
+.nav-links a:hover { color: white; background: rgba(255,255,255,0.08); }
+.nav-links a.active { color: white; background: rgba(30,90,219,0.35); }
+.nav-cta {
+  padding: 8px 20px; border-radius: 8px;
+  background: var(--blue); color: white;
+  font-size: 12.5px; font-weight: 600; text-decoration: none;
+  transition: all 0.2s; border: 1px solid transparent;
+}
+.nav-cta:hover { background: var(--blue-2); box-shadow: var(--shadow-blue); }
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+
+/* Animated network grid background */
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+}
+.hero-bg canvas { width: 100%; height: 100%; opacity: 0.35; }
+
+/* Gradient overlay */
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%, rgba(30,90,219,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 10% 80%, rgba(11,20,55,0.6) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(11,20,55,0.2) 0%, rgba(11,20,55,0.7) 100%);
+}
+
+/* Grid lines */
+.hero-grid {
+  position: absolute; inset: 0; z-index: 1;
+  background-image:
+    linear-gradient(rgba(30,90,219,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,90,219,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 900px; margin: 0 auto;
+  padding: 120px 40px 80px;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(30,90,219,0.2); border: 1px solid rgba(30,90,219,0.4);
+  border-radius: 100px; padding: 6px 18px;
+  font-size: 11px; font-weight: 600; color: var(--blue-3);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 32px;
+  backdrop-filter: blur(10px);
+  animation: fadeDown 0.8s ease both;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--blue-3);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.hero-name {
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 800; line-height: 1.02; letter-spacing: -2.5px;
+  color: white; margin-bottom: 16px;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+.hero-name .accent { color: var(--blue-2); }
+
+.hero-title {
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 400; color: rgba(255,255,255,0.65);
+  margin-bottom: 28px; letter-spacing: 0.02em;
+  font-family: 'Crimson Pro', serif; font-style: italic;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+.hero-title strong { color: rgba(255,255,255,0.9); font-style: normal; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 14px; }
+
+.hero-summary {
+  max-width: 620px; margin: 0 auto 40px;
+  font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.8;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+.hero-summary b { color: rgba(255,255,255,0.85); font-weight: 600; }
+
+.hero-actions {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 64px;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+.btn-primary {
+  padding: 14px 32px; border-radius: var(--r);
+  background: var(--blue); color: white;
+  font-size: 13.5px; font-weight: 600; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.25s; font-family: 'Plus Jakarta Sans', sans-serif;
+  border: 1px solid transparent;
+}
+.btn-primary:hover { background: var(--blue-2); box-shadow: var(--shadow-blue); transform: translateY(-2px); }
+.btn-outline {
+  padding: 13px 28px; border-radius: var(--r);
+  background: transparent; color: white;
+  font-size: 13.5px; font-weight: 500; text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.22);
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.25s; backdrop-filter: blur(10px);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.btn-outline:hover { border-color: var(--blue-2); background: rgba(30,90,219,0.2); }
+
+.hero-stats {
+  display: flex; justify-content: center; gap: 0;
+  animation: fadeUp 0.8s 0.5s ease both;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 40px;
+}
+.hero-stat {
+  padding: 0 40px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.hero-stat:last-child { border-right: none; }
+.hs-n {
+  font-size: 36px; font-weight: 800; color: white;
+  letter-spacing: -1.5px; line-height: 1;
+  margin-bottom: 4px;
+}
+.hs-n span { color: var(--blue-2); }
+.hs-l { font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ════════════════════════════════════════
+   SECTION SHELL
+════════════════════════════════════════ */
+section { padding: 96px 0; }
+.section-alt { background: var(--off); }
+.section-dark { background: var(--navy); }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--blue);
+  margin-bottom: 14px;
+}
+.section-eyebrow::before {
+  content: ''; width: 24px; height: 2px;
+  background: var(--blue); border-radius: 1px;
+}
+.section-heading {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800; letter-spacing: -1.2px; line-height: 1.1;
+  color: var(--ink); margin-bottom: 16px;
+}
+.section-heading.light { color: white; }
+.section-sub {
+  font-size: 15px; color: var(--ink-3); max-width: 560px;
+  line-height: 1.75; font-family: 'Crimson Pro', serif; font-size: 17px;
+}
+.section-sub.light { color: rgba(255,255,255,0.55); }
+.section-intro { margin-bottom: 56px; }
+
+/* ════════════════════════════════════════
+   EXECUTIVE SUMMARY
+════════════════════════════════════════ */
+.summary-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.summary-card {
+  background: var(--white); border: 1px solid var(--gray-2);
+  border-radius: var(--r-lg); padding: 28px;
+  transition: all 0.25s; position: relative; overflow: hidden;
+}
+.summary-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--blue); border-radius: 2px 0 0 2px;
+}
+.summary-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-color: var(--gray-2); }
+.sc-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: var(--blue-glow); border: 1px solid var(--gray-2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 16px;
+}
+.sc-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; letter-spacing: -0.2px; }
+.sc-body { font-size: 13.5px; color: var(--ink-3); line-height: 1.75; }
+.sc-body strong { color: var(--ink-2); font-weight: 600; }
+
+/* ════════════════════════════════════════
+   EXPERIENCE
+════════════════════════════════════════ */
+.exp-timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+.exp-timeline::before {
+  content: ''; position: absolute; left: 24px; top: 0; bottom: 0;
+  width: 1px; background: linear-gradient(180deg, var(--blue) 0%, var(--gray-2) 100%);
+}
+.exp-item {
+  display: grid; grid-template-columns: 50px 1fr;
+  gap: 0; padding-bottom: 48px; position: relative;
+}
+.exp-item:last-child { padding-bottom: 0; }
+.exp-dot-col { display: flex; justify-content: center; padding-top: 4px; }
+.exp-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--white); border: 3px solid var(--blue);
+  flex-shrink: 0; position: relative; z-index: 1;
+  box-shadow: 0 0 0 4px rgba(30,90,219,0.12);
+}
+.exp-card {
+  background: var(--white); border: 1px solid var(--gray-2);
+  border-radius: var(--r-lg); padding: 28px 32px;
+  margin-left: 12px; transition: all 0.25s;
+}
+.exp-card:hover { box-shadow: var(--shadow-lg); border-color: var(--gray-2); }
+.exp-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 20px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--gray-1);
+}
+.exp-role { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 3px; }
+.exp-company {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 600; color: var(--blue);
+}
+.exp-company-badge {
+  padding: 2px 8px; border-radius: 4px;
+  background: var(--blue-glow); border: 1px solid var(--gray-2);
+  font-size: 10px; color: var(--blue); font-weight: 600;
+}
+.exp-meta { text-align: right; }
+.exp-period {
+  display: inline-block; padding: 4px 12px; border-radius: 100px;
+  background: var(--navy); color: white;
+  font-size: 11px; font-weight: 500;
+  font-family: 'JetBrains Mono', monospace; margin-bottom: 4px;
+}
+.exp-loc { font-size: 11px; color: var(--ink-3); }
+.exp-proj-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--off); border: 1px solid var(--gray-2);
+  border-radius: 6px; padding: 6px 12px;
+  font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+  margin-bottom: 14px;
+}
+.exp-proj-tag::before { content: '▸'; color: var(--blue); font-size: 10px; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.exp-bullets li {
+  font-size: 13.5px; line-height: 1.65; color: var(--ink-2);
+  padding-left: 20px; position: relative;
+}
+.exp-bullets li::before {
+  content: ''; position: absolute; left: 0; top: 9px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--blue); opacity: 0.6;
+}
+.exp-bullets li strong { color: var(--ink); font-weight: 600; }
+.exp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.etag {
+  padding: 3px 11px; border-radius: 100px;
+  font-size: 11px; font-weight: 500; font-family: 'JetBrains Mono', monospace;
+  background: var(--gray-1); color: var(--ink-2); border: 1px solid var(--gray-2);
+  transition: all 0.15s;
+}
+.etag:hover { background: var(--blue-glow); color: var(--blue); border-color: var(--gray-2); }
+
+/* ════════════════════════════════════════
+   COMPETENCIES
+════════════════════════════════════════ */
+.comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.comp-card {
+  background: var(--navy-2); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--r-lg); padding: 28px; position: relative; overflow: hidden;
+  transition: all 0.25s;
+}
+.comp-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--blue-2));
+}
+.comp-card:hover { border-color: rgba(30,90,219,0.3); box-shadow: 0 8px 32px rgba(30,90,219,0.15); transform: translateY(-4px); }
+.comp-icon { font-size: 28px; margin-bottom: 16px; }
+.comp-title { font-size: 15px; font-weight: 700; color: white; margin-bottom: 18px; letter-spacing: -0.2px; }
+.comp-items { display: flex; flex-direction: column; gap: 10px; }
+.comp-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: rgba(255,255,255,0.65);
+}
+.comp-item-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--blue-2); flex-shrink: 0; opacity: 0.7;
+}
+.comp-item strong { color: rgba(255,255,255,0.9); font-weight: 500; }
+
+/* ════════════════════════════════════════
+   ARCHITECTURE SECTION
+════════════════════════════════════════ */
+.arch-wrap { display: grid; grid-template-columns: 1fr 400px; gap: 40px; align-items: center; }
+.arch-diagram {
+  background: var(--navy-2); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-lg); padding: 40px;
+  position: relative; overflow: hidden;
+}
+.arch-diagram::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(30,90,219,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,90,219,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.arch-flow {
+  display: flex; flex-direction: column; gap: 0;
+  position: relative; z-index: 1;
+}
+.arch-row {
+  display: flex; align-items: center; gap: 0;
+  justify-content: center;
+}
+.arch-node {
+  background: var(--navy-3); border: 1px solid rgba(30,90,219,0.4);
+  border-radius: 10px; padding: 12px 20px;
+  text-align: center; min-width: 130px;
+  position: relative;
+}
+.arch-node.primary {
+  background: var(--blue); border-color: var(--blue-2);
+  box-shadow: 0 4px 20px rgba(30,90,219,0.4);
+}
+.arch-node-label {
+  font-size: 12px; font-weight: 700; color: white; letter-spacing: -0.2px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.arch-node-sub { font-size: 9px; color: rgba(255,255,255,0.55); margin-top: 3px; }
+.arch-arrow {
+  display: flex; align-items: center; flex-direction: column;
+  padding: 6px 0;
+}
+.arch-arrow-line {
+  width: 2px; height: 28px; background: linear-gradient(180deg, rgba(30,90,219,0.5), rgba(30,90,219,0.8));
+  position: relative;
+}
+.arch-arrow-line::after {
+  content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+  border-left: 5px solid transparent; border-right: 5px solid transparent;
+  border-top: 7px solid var(--blue-2);
+}
+.arch-arrow-label { font-size: 9px; color: var(--blue-3); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
+
+.arch-h-row { display: flex; align-items: center; gap: 0; justify-content: center; }
+.arch-h-arrow {
+  display: flex; align-items: center; padding: 0 6px;
+}
+.arch-h-arrow-line {
+  width: 28px; height: 2px; background: linear-gradient(90deg, rgba(30,90,219,0.5), rgba(30,90,219,0.8));
+  position: relative;
+}
+.arch-h-arrow-line::after {
+  content: ''; position: absolute; right: -5px; top: 50%; transform: translateY(-50%);
+  border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+  border-left: 7px solid var(--blue-2);
+}
+
+.arch-text {}
+.arch-text-items { display: flex; flex-direction: column; gap: 20px; }
+.arch-text-item {}
+.ati-title {
+  font-size: 14px; font-weight: 700; color: white;
+  margin-bottom: 6px; display: flex; align-items: center; gap: 8px;
+}
+.ati-title::before {
+  content: ''; width: 20px; height: 2px; background: var(--blue-2);
+  border-radius: 1px; flex-shrink: 0;
+}
+.ati-body { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+.ati-body code {
+  background: rgba(30,90,219,0.2); color: var(--blue-3);
+  padding: 1px 6px; border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace; font-size: 12px;
+}
+
+/* ════════════════════════════════════════
+   CERTIFICATIONS
+════════════════════════════════════════ */
+.certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cert-card {
+  background: var(--white); border: 1px solid var(--gray-2);
+  border-radius: var(--r-lg); padding: 24px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: all 0.25s; position: relative; overflow: hidden;
+}
+.cert-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-color: var(--blue); }
+.cert-card.featured { border-color: var(--blue); background: linear-gradient(135deg, #EFF4FF 0%, #F7F8FC 100%); }
+.cert-card.featured::after {
+  content: 'TOP CERT'; position: absolute; right: -8px; top: 14px;
+  background: var(--blue); color: white;
+  font-size: 8px; font-weight: 800; letter-spacing: 0.1em;
+  padding: 3px 16px; transform: rotate(0deg);
+  border-radius: 3px;
+}
+.cert-logo {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--off); border: 1px solid var(--gray-2);
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+}
+.cert-card.featured .cert-logo { background: var(--blue); }
+.cert-name { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.35; letter-spacing: -0.2px; }
+.cert-issuer { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+.cert-verify {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--green); font-weight: 600;
+}
+.cert-verify::before { content: '✓'; font-size: 12px; }
+
+/* ════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════ */
+.contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.contact-info { display: flex; flex-direction: column; gap: 14px; }
+.contact-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 20px; border-radius: var(--r);
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  text-decoration: none; transition: all 0.2s;
+}
+.contact-item:hover { background: rgba(30,90,219,0.15); border-color: rgba(30,90,219,0.3); }
+.contact-icon {
+  width: 40px; height: 40px; border-radius: 9px;
+  background: rgba(30,90,219,0.25); border: 1px solid rgba(30,90,219,0.3);
+  display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+}
+.contact-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); margin-bottom: 2px; }
+.contact-val { font-size: 14px; font-weight: 500; color: white; }
+
+.contact-form {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-lg); padding: 32px;
+}
+.form-title { font-size: 16px; font-weight: 700; color: white; margin-bottom: 22px; }
+.form-group { margin-bottom: 14px; }
+.form-group label {
+  display: block; font-size: 11px; font-weight: 600;
+  color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.form-group input, .form-group textarea {
+  width: 100%; padding: 11px 14px; border-radius: 8px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  color: white; font-size: 13.5px; font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.2s; resize: vertical;
+}
+.form-group input:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--blue); background: rgba(30,90,219,0.1);
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+.form-group textarea { min-height: 100px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.btn-form {
+  width: 100%; padding: 13px; border-radius: 8px;
+  background: var(--blue); color: white; border: none;
+  font-size: 13.5px; font-weight: 600; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.25s; margin-top: 6px;
+}
+.btn-form:hover { background: var(--blue-2); box-shadow: var(--shadow-blue); }
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer {
+  background: var(--navy); border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 32px 40px;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-brand { font-size: 15px; font-weight: 700; color: white; letter-spacing: -0.3px; }
+.footer-role { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.15s; }
+.footer-links a:hover { color: rgba(255,255,255,0.8); }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+/* ════════════════════════════════════════
+   ANIMATIONS
+════════════════════════════════════════ */
+@keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeDown { from { opacity:0; transform:translateY(-14px); } to { opacity:1; transform:translateY(0); } }
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ════════════════════════════════════════
+   UTILITIES
+════════════════════════════════════════ */
+.text-blue { color: var(--blue); }
+.mb-6 { margin-bottom: 6px; }
+.divider { height: 1px; background: var(--gray-1); margin: 24px 0; }
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .comp-grid { grid-template-columns: 1fr 1fr; }
+  .certs-grid { grid-template-columns: 1fr 1fr; }
+  .arch-wrap { grid-template-columns: 1fr; }
+  .summary-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-inner { padding: 0 20px; }
+  .hero-content { padding: 100px 24px 60px; }
+  .hero-stats { gap: 0; }
+  .hero-stat { padding: 0 20px; }
+  .container { padding: 0 24px; }
+  section { padding: 64px 0; }
+  .comp-grid, .certs-grid, .contact-wrap { grid-template-columns: 1fr; }
+  .exp-timeline::before { left: 16px; }
+  .exp-item { grid-template-columns: 36px 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  footer { padding: 24px 20px; }
+}
+@media (max-width: 500px) {
+  .hero-stats { flex-wrap: wrap; }
+  .hero-stat { padding: 12px 20px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+}
+</style>
+</head>
+<body>
+
+<!-- ════ NAV ════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">KK</div>
+      <div class="nav-logo-text">
+        <div class="nav-logo-name">Koneti Kirankumar</div>
+        <div class="nav-logo-role">BPI Specialist · Associate Consultant</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#about" class="active">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#certifications">Certs</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Hire Me →</a>
+  </div>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"><canvas id="netCanvas"></canvas></div>
+  <div class="hero-grid"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Available for New Opportunities
+    </div>
+    <h1 class="hero-name">Koneti<br><span class="accent">Kirankumar</span></h1>
+    <p class="hero-title">
+      <strong>Telecom OSS</strong> &nbsp;·&nbsp; <strong>Blue Planet Inventory Specialist</strong> &nbsp;·&nbsp; <strong>Java Backend Developer</strong>
+    </p>
+    <p class="hero-summary">
+      <b>4+ years</b> architecting enterprise-grade telecom inventory systems on Ciena Blue Planet Platform.
+      Specialist in <b>TMF-638 &amp; TMF-639 APIs</b>, DIF/SIF frameworks, Neo4j graph databases, and
+      Kafka-based microservices. Proven team leader delivering production systems for <b>VirginMedia Ireland</b>,
+      <b>City Fibre Germany</b>, and US Tier-1 operators.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">⬇ Download Resume</a>
+      <a href="#contact" class="btn-outline">✉ Get In Touch</a>
+      <a href="https://www.linkedin.com/in/koneti-kirankumar-a09791197" target="_blank" class="btn-outline">🔗 LinkedIn</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hs-n">4<span>+</span></div>
+        <div class="hs-l">Years BPI Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hs-n">12</div>
+        <div class="hs-l">Certifications</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hs-n">25<span>+</span></div>
+        <div class="hs-l">Team Members Led</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hs-n">3</div>
+        <div class="hs-l">MNC Clients Served</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ EXECUTIVE SUMMARY ════ -->
+<section id="about">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-eyebrow">Executive Summary</div>
+      <h2 class="section-heading">Enterprise Telecom Expertise,<br>Delivered at Scale</h2>
+      <p class="section-sub">A results-driven specialist with a track record of designing, building, and deploying mission-critical telecom inventory solutions for global operators.</p>
+    </div>
+    <div class="summary-grid reveal">
+      <div class="summary-card">
+        <div class="sc-icon">🌐</div>
+        <div class="sc-title">Blue Planet Inventory (BPI) Expertise</div>
+        <div class="sc-body">
+          <strong>4+ years</strong> of hands-on BPI development — Data Model Designer, Device &amp; Equipment Modeling, DIF/SIF ingestion pipelines, Metadata Modeller, and Device Diagram Editor. Deep understanding of BPI's core architecture and extension points.
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-icon">📡</div>
+        <div class="sc-title">TMF API Implementation</div>
+        <div class="sc-body">
+          Delivered <strong>TMF-638 Service Inventory</strong> and <strong>TMF-639 Resource Inventory</strong> APIs for VirginMedia Ireland at Infosys — enabling self-service portals, call centres, and external provisioning systems to interact with BPI in real-time.
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-icon">⚡</div>
+        <div class="sc-title">Kafka Microservices Architecture</div>
+        <div class="sc-body">
+          Designed and built <strong>asynchronous event-driven microservices</strong> using Apache Kafka &amp; Spring Boot. Architected SIF (Staging Ingestion Framework) that polls networks, validates against BPI metadata, and generates device/shelf/card mappings.
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-icon">☁️</div>
+        <div class="sc-title">Cloud &amp; Leadership</div>
+        <div class="sc-body">
+          Deployed on <strong>AWS, Azure, and GCP</strong>. AWS Cloud Practitioner certified. Led a cross-functional team of <strong>25 developers and data analysts</strong> for a full US-telco inventory migration to BPI — from architecture to delivery.
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-icon">🔗</div>
+        <div class="sc-title">Graph Database Engineering</div>
+        <div class="sc-body">
+          <strong>Neo4j Certified Professional</strong> with extensive Cypher query experience for telecom topology modeling, device-to-port relationships, PTP naming, and graph-based network analysis for OSS/BSS integration.
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-icon">🏗️</div>
+        <div class="sc-title">SDN/NFV Orchestration</div>
+        <div class="sc-body">
+          Built <strong>Resource Adaptors (RA) and Service Templates (ST)</strong> for SDN/NFV environments using Ciena Blue Planet Orchestrator (BPO). Managed orchestration of physical and logical connections for City Fibre Germany and US telco clients.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ EXPERIENCE ════ -->
+<section class="section-alt" id="experience">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-eyebrow">Professional Experience</div>
+      <h2 class="section-heading">Enterprise-Grade Delivery<br>Across Global Operators</h2>
+      <p class="section-sub">A consistent track record of delivering complex telecom solutions at the intersection of software engineering, network architecture, and team leadership.</p>
+    </div>
+    <div class="exp-timeline">
+
+      <!-- INFOSYS -->
+      <div class="exp-item reveal">
+        <div class="exp-dot-col"><div class="exp-dot"></div></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Associate Consultant</div>
+              <div class="exp-company">Infosys <span class="exp-company-badge">Current</span></div>
+            </div>
+            <div class="exp-meta">
+              <div class="exp-period">Sep 2024 – Present</div>
+              <div class="exp-loc">Bengaluru, India · Hybrid</div>
+            </div>
+          </div>
+          <div class="exp-proj-tag">Project: VirginMedia Ireland (VMIE) · Team Size: 12</div>
+          <ul class="exp-bullets">
+            <li><strong>TMF-638 Service Inventory Management</strong> — Querying service instances via Self-Service Portal, Call Centre, and external Provision Systems for creating/updating service instances in BPI.</li>
+            <li><strong>TMF-639 Resource Inventory Management</strong> — Enabling external Network Management, Provisioning, and Service Assurance systems to POST, GET, PATCH, DELETE resource instances via RESTful APIs.</li>
+            <li>Implemented <strong>BPI TMF-639 API with Generic Ingestion Framework</strong> using dedicated <code>tmf639_dataSource</code> Kafka configuration for real-time resource updates.</li>
+            <li>Designed and developed <strong>BPI Data Model Designer &amp; Device Diagram Editor</strong> for visual network topology representation.</li>
+            <li>Implemented <strong>Data Ingestion Framework (DIF) &amp; Staging Ingestion Framework (SIF)</strong> pipelines for automated inventory population.</li>
+            <li>Created Neo4j Cypher queries and Groovy scripts for Device, Port, and PTP naming convention enforcement.</li>
+            <li>Resolved critical defects during SIT, UAT, and Production support phases.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="etag">TMF-638</span><span class="etag">TMF-639</span><span class="etag">DIF</span><span class="etag">SIF</span>
+            <span class="etag">Neo4j</span><span class="etag">Groovy</span><span class="etag">Spring Boot</span><span class="etag">Kafka</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECH MAHINDRA -->
+      <div class="exp-item reveal">
+        <div class="exp-dot-col"><div class="exp-dot"></div></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Software Engineer → Associate Software Engineer</div>
+              <div class="exp-company">Tech Mahindra</div>
+            </div>
+            <div class="exp-meta">
+              <div class="exp-period">Aug 2021 – Sep 2024</div>
+              <div class="exp-loc">Bengaluru, India · 3 yrs 2 mos</div>
+            </div>
+          </div>
+          <div class="exp-proj-tag">Project: City-Fibre Germany / TEFG · Team: 8</div>
+          <ul class="exp-bullets">
+            <li>Created <strong>Resource Adaptors (RA) and Service Templates (ST)</strong> for SDN/NFV telecom networking using Ciena Blue Planet Orchestrator (BPO).</li>
+            <li>Orchestration of <strong>physical and logical network connections</strong> between devices and locations for City Fibre's UK/DE network infrastructure.</li>
+            <li>Established <strong>AWS EC2 tagging standards</strong> for proper identification, ownership, and governance of cloud resources.</li>
+            <li>Full-stack BPI development: Java 11, Spring Boot 2.6.7, REST APIs, Kafka, Neo4j, Oracle SQL, Gradle, Azure DevOps, Azure CI.</li>
+            <li>Managed a team of <strong>6 developers</strong> to successfully deliver the project on time and within scope.</li>
+          </ul>
+          <div class="divider"></div>
+          <div class="exp-proj-tag">Project: Inventory Migration to BPI — US Tier-1 Telco</div>
+          <ul class="exp-bullets">
+            <li>Designed and <strong>architected the entire migration project</strong> from existing OSS inventory to BPI from scratch for a major US-based service provider.</li>
+            <li>Led a cross-functional team of <strong>25 experts (developers + data analysts)</strong> for ETL code development, meta-modelling, and large-scale data integration into BPI.</li>
+          </ul>
+          <div class="divider"></div>
+          <div class="exp-proj-tag">BPI Core: Metadata Modeller &amp; Staging Ingestion Framework (SIF)</div>
+          <ul class="exp-bullets">
+            <li>Built end-to-end <strong>Metadata Modeller &amp; Equipment Modeling</strong>: device workflows, archetype instances, Cards, Shelves, Locations, PTPs, physical ports, and logical layers.</li>
+            <li>Architected <strong>SIF Discovery Adaptor</strong>: Network Poll → TPE/FRE Model Transform → Kafka → BPI Metadata Validation → DeviceMapping, ShelfMapping, CardMapping, PluggableMapping generation.</li>
+            <li>Implemented core BPI features: Location Management, Archetype Management, DIF, TMF APIs, and async APIs via Kafka &amp; Spring Boot.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="etag">Java 11</span><span class="etag">Spring Boot</span><span class="etag">Kafka</span>
+            <span class="etag">Neo4j</span><span class="etag">Oracle SQL</span><span class="etag">AWS</span>
+            <span class="etag">Azure DevOps</span><span class="etag">ETL</span><span class="etag">BPO</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CIENA -->
+      <div class="exp-item reveal">
+        <div class="exp-dot-col"><div class="exp-dot"></div></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Resource Adaptor Developer (Contractor)</div>
+              <div class="exp-company">Ciena Blue Planet</div>
+            </div>
+            <div class="exp-meta">
+              <div class="exp-period">Oct 2022 – Apr 2023</div>
+              <div class="exp-loc">United States (Remote) · 7 mos</div>
+            </div>
+          </div>
+          <div class="exp-proj-tag">Projects: City Fibre at Ciena &amp; Calix SMX</div>
+          <ul class="exp-bullets">
+            <li>Installed and configured a <strong>complete MDSO-BPI combined lab environment</strong> on Linux server (RHEL 7.9) for development and testing.</li>
+            <li>Created <strong>Resource Adaptors (RA) and Service Templates (ST)</strong> for the BPI platform using the official Ciena DevOps toolkit.</li>
+            <li>Designed <strong>Camunda BPMN workflows</strong> for orchestration automation; configured Docker containers for service isolation.</li>
+            <li>Developed and validated <strong>Neo4j Cypher queries</strong> for complex network topology modelling and traversal.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="etag">Camunda BPMN</span><span class="etag">Neo4j</span><span class="etag">Docker</span>
+            <span class="etag">Linux RHEL 7.9</span><span class="etag">Python</span><span class="etag">AWS</span><span class="etag">BPI DevOps Toolkit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIRTUSA -->
+      <div class="exp-item reveal">
+        <div class="exp-dot-col"><div class="exp-dot"></div></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Python Developer Intern</div>
+              <div class="exp-company">Virtusa</div>
+            </div>
+            <div class="exp-meta">
+              <div class="exp-period">Jan 2021 – Aug 2021</div>
+              <div class="exp-loc">Internship · 8 mos</div>
+            </div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Gained foundational experience in Python software development, data processing, and API integration.</li>
+            <li>Worked on data-oriented projects that established a strong engineering baseline for a career in telecom software.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="etag">Python</span><span class="etag">Data Processing</span><span class="etag">Software Development</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════ COMPETENCIES ════ -->
+<section class="section-dark" id="skills">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-eyebrow" style="color:var(--blue-3);">Core Competencies</div>
+      <h2 class="section-heading light">Technical Depth Across<br>the Full Telecom Stack</h2>
+      <p class="section-sub light">Specialised capabilities spanning telecom platform engineering, backend development, and cloud-native deployments.</p>
+    </div>
+    <div class="comp-grid reveal">
+      <div class="comp-card">
+        <div class="comp-icon">🌐</div>
+        <div class="comp-title">Telecom &amp; BPI Platform</div>
+        <div class="comp-items">
+          <div class="comp-item"><div class="comp-item-dot"></div><span><strong>Blue Planet Inventory (BPI)</strong></span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span><strong>Blue Planet Orchestrator (BPO)</strong></span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>TMF-638 / TMF-639 APIs</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>DIF / SIF Frameworks</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Metadata Modeller</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Equipment &amp; Device Modeling</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>SDN / NFV Orchestration</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>RA / Service Templates</span></div>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon">⚙️</div>
+        <div class="comp-title">Backend Development</div>
+        <div class="comp-items">
+          <div class="comp-item"><div class="comp-item-dot"></div><span><strong>Java 11</strong></span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span><strong>Spring Boot 2.6.7</strong></span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>REST API Design</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Apache Kafka</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Neo4j + Cypher</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Oracle SQL / PL-SQL</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Python</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Groovy Script / Gradle</span></div>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon">☁️</div>
+        <div class="comp-title">Cloud &amp; DevOps</div>
+        <div class="comp-items">
+          <div class="comp-item"><div class="comp-item-dot"></div><span><strong>AWS (Certified)</strong></span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Azure DevOps &amp; CI</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>GCP</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Docker &amp; Kubernetes</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Jenkins · CI/CD Pipelines</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Git / GitLab / Gerrit</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Linux (RHEL / Ubuntu)</span></div>
+          <div class="comp-item"><div class="comp-item-dot"></div><span>Camunda BPMN</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ARCHITECTURE ════ -->
+<section id="architecture" class="section-dark" style="padding-top:0; border-top: 1px solid rgba(255,255,255,0.06);">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-eyebrow" style="color:var(--blue-3);">Architecture Expertise</div>
+      <h2 class="section-heading light">System Design &amp;<br>Integration Patterns</h2>
+    </div>
+    <div class="arch-wrap reveal">
+      <div class="arch-diagram">
+        <div class="arch-flow">
+          <!-- Row 1: Network Source -->
+          <div class="arch-row">
+            <div class="arch-node primary">
+              <div class="arch-node-label">Network / OSS</div>
+              <div class="arch-node-sub">Source Systems</div>
+            </div>
+          </div>
+          <div class="arch-row"><div class="arch-arrow"><div class="arch-arrow-line"></div><div class="arch-arrow-label">Poll / Discover</div></div></div>
+          <!-- Row 2: SIF -->
+          <div class="arch-row">
+            <div class="arch-node primary">
+              <div class="arch-node-label">SIF</div>
+              <div class="arch-node-sub">Staging Ingestion Framework</div>
+            </div>
+          </div>
+          <div class="arch-row"><div class="arch-arrow"><div class="arch-arrow-line"></div><div class="arch-arrow-label">Transform → TPE/FRE</div></div></div>
+          <!-- Row 3: Kafka -->
+          <div class="arch-row">
+            <div class="arch-node">
+              <div class="arch-node-label">Apache Kafka</div>
+              <div class="arch-node-sub">Async Event Bus</div>
+            </div>
+          </div>
+          <div class="arch-row"><div class="arch-arrow"><div class="arch-arrow-line"></div><div class="arch-arrow-label">Validate metadata</div></div></div>
+          <!-- Row 4: DIF -->
+          <div class="arch-row">
+            <div class="arch-node">
+              <div class="arch-node-label">DIF</div>
+              <div class="arch-node-sub">Data Ingestion Framework</div>
+            </div>
+          </div>
+          <div class="arch-row"><div class="arch-arrow"><div class="arch-arrow-line"></div><div class="arch-arrow-label">Ingest</div></div></div>
+          <!-- Row 5: BPI -->
+          <div class="arch-row">
+            <div class="arch-node primary">
+              <div class="arch-node-label">Blue Planet Inventory</div>
+              <div class="arch-node-sub">TMF-638 · TMF-639 · Neo4j</div>
+            </div>
+          </div>
+          <div class="arch-row"><div class="arch-arrow"><div class="arch-arrow-line"></div><div class="arch-arrow-label">TMF APIs</div></div></div>
+          <!-- Row 6: Consumers -->
+          <div class="arch-h-row" style="gap:6px;">
+            <div class="arch-node" style="min-width:100px;padding:9px 10px;">
+              <div class="arch-node-label" style="font-size:10px;">Self-Service Portal</div>
+            </div>
+            <div class="arch-node" style="min-width:100px;padding:9px 10px;">
+              <div class="arch-node-label" style="font-size:10px;">Call Centre</div>
+            </div>
+            <div class="arch-node" style="min-width:100px;padding:9px 10px;">
+              <div class="arch-node-label" style="font-size:10px;">Ext. Provisioning</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="arch-text">
+        <div class="arch-text-items">
+          <div class="arch-text-item">
+            <div class="ati-title">Staging Ingestion Framework (SIF)</div>
+            <div class="ati-body">
+              Polls the network, transforms raw device data to <code>TPE/FRE</code> model, publishes to Kafka, then validates against BPI metadata schemas — generating <code>DeviceMapping</code>, <code>ShelfMapping</code>, <code>CardMapping</code>, and <code>PluggableMapping</code> artefacts.
+            </div>
+          </div>
+          <div class="arch-text-item">
+            <div class="ati-title">Data Ingestion Framework (DIF)</div>
+            <div class="ati-body">
+              Consumes validated events from Kafka, maps them to BPI data models, and performs create/update operations on the BPI graph database (Neo4j), maintaining referential integrity across the network topology.
+            </div>
+          </div>
+          <div class="arch-text-item">
+            <div class="ati-title">TMF API Integration Layer</div>
+            <div class="ati-body">
+              Exposes <code>TMF-638</code> (Service Inventory) and <code>TMF-639</code> (Resource Inventory) REST APIs — supporting <code>GET</code>, <code>POST</code>, <code>PATCH</code>, <code>DELETE</code> operations for self-service portals, call centres, and provisioning systems.
+            </div>
+          </div>
+          <div class="arch-text-item">
+            <div class="ati-title">Generic Ingestion Framework</div>
+            <div class="ati-body">
+              Configurable <code>tmf639_dataSource</code> Kafka topic configuration enabling multi-source resource ingestion with schema validation, deduplication, and conflict resolution at the BPI layer.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CERTIFICATIONS ════ -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-eyebrow">Credentials</div>
+      <h2 class="section-heading">Verified Certifications<br>&amp; Professional Credentials</h2>
+      <p class="section-sub">Industry-recognised certifications validating deep expertise across telecom platforms, graph databases, and cloud infrastructure.</p>
+    </div>
+    <div class="certs-grid reveal">
+      <div class="cert-card featured">
+        <div class="cert-logo">🌐</div>
+        <div>
+          <div class="cert-name">Blue Planet Inventory Developer</div>
+          <div class="cert-issuer">Ciena Corporation</div>
+        </div>
+        <div class="cert-verify">Verified · Primary Certification</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">🔗</div>
+        <div>
+          <div class="cert-name">Neo4j Certified Professional</div>
+          <div class="cert-issuer">Neo4j Inc.</div>
+        </div>
+        <div class="cert-verify">Verified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">☁️</div>
+        <div>
+          <div class="cert-name">AWS Cloud Practitioner</div>
+          <div class="cert-issuer">Amazon Web Services</div>
+        </div>
+        <div class="cert-verify">Verified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">📊</div>
+        <div>
+          <div class="cert-name">Neo4j Graph Data Science Certification</div>
+          <div class="cert-issuer">Neo4j Inc.</div>
+        </div>
+        <div class="cert-verify">Verified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">⚙️</div>
+        <div>
+          <div class="cert-name">Orchestration Sales Specialist</div>
+          <div class="cert-issuer">Ciena Corporation</div>
+        </div>
+        <div class="cert-verify">Verified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">🗄️</div>
+        <div>
+          <div class="cert-name">Inventory Sales Specialist</div>
+          <div class="cert-issuer">Ciena Corporation</div>
+        </div>
+        <div class="cert-verify">Verified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">📡</div>
+        <div>
+          <div class="cert-name">ROA Sales Specialist</div>
+          <div class="cert-issuer">Ciena Corporation</div>
+        </div>
+        <div class="cert-verify">Verified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">📨</div>
+        <div>
+          <div class="cert-name">Kafka &amp; Zookeeper Certification</div>
+          <div class="cert-issuer">Confluent</div>
+        </div>
+        <div class="cert-verify">Certified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">🔄</div>
+        <div>
+          <div class="cert-name">BPMN Messages &amp; Collaboration</div>
+          <div class="cert-issuer">Camunda</div>
+        </div>
+        <div class="cert-verify">Certified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CONTACT ════ -->
+<section class="section-dark" id="contact">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-eyebrow" style="color:var(--blue-3);">Contact</div>
+      <h2 class="section-heading light">Let's Work Together</h2>
+      <p class="section-sub light">Open to senior telecom engineering roles, BPI consulting engagements, and architecture advisory positions at product-based companies &amp; telecom MNCs.</p>
+    </div>
+    <div class="contact-wrap reveal">
+      <div>
+        <div class="contact-info" style="margin-bottom:20px;">
+          <a href="mailto:konetikirankumar049@gmail.com" class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val">konetikirankumar049@gmail.com</div>
+            </div>
+          </a>
+          <a href="tel:+919493025843" class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Mobile</div>
+              <div class="contact-val">+91 9493025843</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/koneti-kirankumar-a09791197" target="_blank" class="contact-item">
+            <div class="contact-icon">🔗</div>
+            <div>
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-val">Koneti Kirankumar</div>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Location</div>
+              <div class="contact-val">Nagari, Andhra Pradesh, India</div>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="btn-primary" style="display:inline-flex;">⬇ Download Resume</a>
+      </div>
+      <div class="contact-form">
+        <div class="form-title">Send a Message</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="John Smith">
+          </div>
+          <div class="form-group">
+            <label>Company</label>
+            <input type="text" placeholder="Accenture / TCS / Nokia">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@company.com">
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="BPI Consulting Opportunity / Senior Engineer Role">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me about the role or project..."></textarea>
+        </div>
+        <button class="btn-form">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Koneti Kirankumar</div>
+      <div class="footer-role">Associate Consultant · Blue Planet Inventory Expert · Telecom OSS Specialist</div>
+    </div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 · All Rights Reserved</div>
+  </div>
+</footer>
+
+<script>
+/* ── NAVBAR SCROLL ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+/* ── NAV ACTIVE ── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 0.1 + 's';
+  revealObs.observe(el);
+});
+
+/* ── NETWORK CANVAS ANIMATION ── */
+(function() {
+  const canvas = document.getElementById('netCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, nodes = [], animId;
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  function createNodes(n) {
+    nodes = [];
+    for (let i = 0; i < n; i++) {
+      nodes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        r: Math.random() * 2.5 + 1
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    nodes.forEach(n => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > W) n.vx *= -1;
+      if (n.y < 0 || n.y > H) n.vy *= -1;
+    });
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 140) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(30,90,219,${(1 - dist / 140) * 0.6})`;
+          ctx.lineWidth = 0.8;
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    nodes.forEach(n => {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(59,118,245,0.7)';
+      ctx.fill();
+    });
+    animId = requestAnimationFrame(draw);
+  }
+
+  resize();
+  createNodes(70);
+  draw();
+  window.addEventListener('resize', () => {
+    resize();
+    createNodes(70);
+  });
+})();
+
+/* ── FORM SUBMIT ── */
+document.querySelector('.btn-form').addEventListener('click', function(e) {
+  e.preventDefault();
+  this.textContent = '✓ Message Sent!';
+  this.style.background = '#0F9B6A';
+  setTimeout(() => {
+    this.textContent = 'Send Message →';
+    this.style.background = '';
+  }, 3000);
+});
+</script>
+</body>
+</html>
